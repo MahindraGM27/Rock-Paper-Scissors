@@ -1,74 +1,62 @@
-let boxes = document.querySelectorAll(".box");
-let resetbtn = document.querySelector("#reset-btn");
-let newBtn = document.querySelector("#new-btn");
-let newMsg = document.querySelector(".msg-container");
-let msg = document.querySelector("#msg");
+let userScore = 0;
+let cmpScore = 0;
 
-let trunO = true;
- const winPatterns =[ 
-    [0,1,2],
-    [0,3,6],
-    [0,4,8],
-    [1,4,7],
-    [1,5,8],
-    [2,4,6],
-    [3,4,5],
-    [6,7,8],
- ];
+const choices = document.querySelectorAll(".choice");
+const msg = document.querySelector("#msg");
+const userScorePara = document.querySelector("#user-score");
+const cmpScorePara = document.querySelector("#cmp-score");
 
- boxes.forEach(function (box) {
-     box.addEventListener("click", () => {
-         if (trunO) {
-            box.innerText = "O";
-            trunO = false;
-         }else {
-                box.innerText = "X";
-                trunO = true;
-            
-            }
-         box.disabled = true;
-         checkWinner();
-     });
- });
-
- const disableBoxes = () => {
-  for(let box of boxes) {
-   box.disabled = true;
-  }
-};
-const enabelBoxes = () => {
-  for(let box of boxes) {
-   box.enabeled  = false;
-   box.innerText = "";
-  }
+const genCmpChoice = () => {
+const options = ["Rock", "Paper", "scissors"];
+ const randId = Math.floor(Math.random()*3);
+ return options[randId];
 };
 
-const showWinner = (winner) => {
-   msg.innerText = `Congrats, Winner is ${winner} `;
-   newMsg.classList.remove("hide");
-   disableBoxes();
+const drawGame = () => {
+    msg.innerText = "Game was Draw. Play again.";
+    msg.style.backgroundColor = "#081b31";
 };
 
-const ResetGame = () => {
-   trunO = true;
-   enabelBoxes();
-   newMsg.classList.add("hide");
+const showWinner = (userWin, userChoice, cmpChoice) => {
+   if (userWin) {
+    userScore++;
+    userScorePara.innerText = userScore;
+    msg.innerText = `You Win! Your ${userChoice} beats ${cmpChoice}`;
+    msg.style.backgroundColor = "green";
+   } else {
+    cmpScore++;
+    cmpScorePara.innerText = cmpScore;
+    msg.innerText = `You Lose! ${cmpChoice} beats your ${userChoice}`;
+    msg.style.backgroundColor = "red";
+   }
 };
 
+const playGame = (userChoice) => {
+//Generate cmp choice 
+const cmpChoice = genCmpChoice();
 
- const checkWinner = () => {
-    for(let pattern of winPatterns) {
-       let pos1val = boxes[pattern[0]].innerText;
-       let pos2val = boxes[pattern[1]].innerText;
-       let pos3val = boxes[pattern[2]].innerText;
-
-       if (pos1val != "" && pos2val != "" && pos3val != "") {
-        if (pos1val === pos2val && pos2val === pos3val) {
-            showWinner(pos1val);
-         
-        }
-       }
+if(userChoice === cmpChoice) {
+    //Draw macth 
+    drawGame();
+} else {
+    let userWin = true;
+    if (userChoice === "Rock") {
+        userWin = cmpChoice === "Paper" ? false : true;
     }
- };
- newBtn.addEventListener("click", ResetGame);
- resetbtn.addEventListener("click", ResetGame);
+    else if(userChoice === "Paper"){
+       userWin = cmpChoice === "scissors" ? false : true;
+    } else {
+        userWin = cmpChoice === "Rock" ? false : true;
+    }
+    showWinner(userWin, userChoice, cmpChoice);
+
+}
+};
+
+choices.forEach((choice) => {
+    choice.addEventListener ("click", () => {
+        const userChoice = choice.getAttribute("id");
+        
+        playGame(userChoice);
+    });
+});

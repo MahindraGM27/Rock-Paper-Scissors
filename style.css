@@ -1,69 +1,59 @@
 * {
     margin: 0;
-    padding: 0%;
-}
-body {
-    background-color: #9d0208;
+    padding: 0;
     text-align: center;
 }
-.container {
-    height: 70vh;
+h1 {
+    background-color: #081b31;
+    color: white;
+    height: 5rem;
+    line-height: 5rem;
+}
+.choice {
+    height: 160px;
+    width: 160px;
+    border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-
 }
-.game {
-    height: 60vmin;
-    max-width: 60vmin; 
+.choice:hover {
+    cursor: pointer;
+    background-color: #081b31;
+}
+img {
+    height: 150px;
+    width: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.choices {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 3rem;
+margin-top: 5rem;
+}
+.score-board {
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 1.5vmin;
+    font-size: 2rem;
+    margin-top: 3rem;
+    gap: 4rem;
 }
-.box {
-    height: 18vmin;
-    width: 18vmin;
-    border-radius: 1rem;
-    border: none;
-    box-shadow: 0 0 1rem rgba(0, 0, 0, 0.6);
-    font-size: 8vmin;
-    color: black;
-    background-color: #ffffc7;
-}
-#reset-btn { 
-    height: 10vmin;
-    width: 23vmin;
-    text-align: center;
-    background-color:grey;
-    color: black;
-    font-size: 3vmin;
-    
-    border-radius: 1rem;
-    border: none;
-}
-#new-btn {
- height: 10vmin;
-    width: 23vmin;
-    text-align: center;
-    background-color:grey;
-    color: black;
-    font-size: 3vmin;
-    
-    border-radius: 1rem;
-    border: none;   
-}
-#msg {
-    color: black;
-    font-size: 8vmin;
+#user-score , #cmp-score {
+font-size: 4rem;
 }
 .msg-container {
-    height: 35vmin;
-    align-items: center;
-    text-align: center;
-    gap: 4rem;;
+    margin-top: 3rem;
 }
-.hide {
- display: none;   
+#msg {
+background-color: #081b31;
+color: blanchedalmond;
+height: 5rem;
+font-size: 2rem;
+padding: 1rem;
+display: inline;
+border-radius: 1rem;
 }
